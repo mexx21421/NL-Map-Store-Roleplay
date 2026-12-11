@@ -1,80 +1,206 @@
 
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NL Map Store Roleplay</title>
+<title>NL Map Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d19;color:white;font-family:Arial,sans-serif}
-header{background:#1b1429;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #7040b8}
-.logo{font-size:23px;font-weight:bold;color:#bd8cff}
-nav a{color:white;text-decoration:none;margin-left:20px}
-.hero{text-align:center;padding:85px 20px;background:linear-gradient(135deg,#251344,#100d19)}
-.hero h1{font-size:42px;color:#c69aff}
-.hero p{color:#d5c9e8;font-size:17px}
-.btn{display:inline-block;background:#8b42d6;color:white;padding:13px 25px;border-radius:9px;text-decoration:none;border:0;cursor:pointer}
-section{padding:45px 7%}
-h2{color:#c69aff}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:#20192e;padding:17px;border-radius:14px;border:1px solid #44305f}
-.preview{height:145px;background:linear-gradient(135deg,#52318b,#211637);border-radius:10px;display:grid;place-items:center;font-size:45px}
-.card h3{margin-bottom:5px}
-.price{color:#c69aff;font-weight:bold;font-size:20px}
-footer{text-align:center;padding:30px;background:#1b1429;color:#aaa}
+body{
+ margin:0;background:#090b14;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;display:flex;justify-content:space-between;
+ align-items:center;background:#0d101c;
+ border-bottom:1px solid #252b40;
+}
+.logo{font-size:23px;font-weight:bold;color:#72aaff}
+header span{color:#aaa;font-size:14px}
+main{max-width:1250px;margin:auto;padding:45px 25px}
+h1{text-align:center;font-size:42px}
+.subtitle{text-align:center;color:#aab1c5;margin-bottom:45px}
+.hidden{display:none!important}
+.roblox-choice{
+ display:block;margin:60px auto;padding:35px;
+ width:min(340px,100%);background:#151b30;
+ border:1px solid #34466c;border-radius:18px;
+ color:white;font-size:28px;font-weight:bold;
+ cursor:pointer;text-align:center;
+ transition:.2s;
+}
+.roblox-choice:hover,.product:hover{
+ transform:translateY(-4px);border-color:#559aff;
+}
+.roblox-icon{font-size:65px;display:block;margin-bottom:15px}
+.back{
+ background:#202a40;color:white;border:0;
+ padding:12px 20px;border-radius:9px;cursor:pointer;
+ margin-bottom:25px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:24px;
+}
+.product{
+ background:#151827;border:1px solid #30364d;
+ border-radius:15px;overflow:hidden;transition:.2s;
+}
+.product-image{
+ height:170px;background:linear-gradient(135deg,#182c57,#263c70);
+ display:flex;align-items:center;justify-content:center;
+ font-size:65px;
+}
+.product-content{padding:20px}
+.product h3{margin:0 0 12px;font-size:21px}
+.description{color:#b6bdd0;line-height:1.5;min-height:45px}
+.price{font-size:23px;color:#75adff;font-weight:bold;margin:18px 0}
+button.primary{
+ width:100%;padding:13px;border:0;border-radius:8px;
+ background:#347be9;color:white;font-size:16px;
+ font-weight:bold;cursor:pointer;
+}
+button.primary:hover{background:#5094ff}
+.detail{
+ max-width:650px;margin:35px auto;
+ background:#151827;border:1px solid #30364d;
+ padding:25px;border-radius:16px;
+}
+.detail .product-image{border-radius:10px;height:220px}
+.detail p{color:#b6bdd0;line-height:1.7}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252b40}
+.notice{color:#e9c77c;font-size:13px;line-height:1.5;margin-top:15px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">🎮 NL MAP STORE ROLEPLAY</div>
-<nav><a href="#home">Home</a><a href="#shop">Shop</a></nav>
+ <div class="logo">NL MAP STORE</div>
+ <span>Roblox Maps &amp; Tools</span>
 </header>
 
-<div class="hero" id="home">
-<h1>NL MAP STORE ROLEPLAY</h1>
-<p>Ontdek de beste Roblox roleplay maps!</p>
-<a class="btn" href="#shop">BEKIJK DE SHOP</a>
-</div>
+<main>
 
-<section id="shop">
-<h2>🔥 Onze Roblox Maps</h2>
-<p>Ontdek onze premium maps voor jouw Roblox roleplay server.</p>
-<div class="products">
-<div class="card">
-<div class="preview">🏙️</div>
-<h3>City Roleplay Map</h3>
-<p>Een mooie stad voor jouw roleplay server.</p>
-<p class="price">€9,99</p>
-<button class="btn" onclick="alert('Product binnenkort beschikbaar!')">Bekijk product</button>
-</div>
-<div class="card">
-<div class="preview">🚓</div>
-<h3>Police Roleplay Map</h3>
-<p>Een politieomgeving voor jouw Roblox game.</p>
-<p class="price">€7,99</p>
-<button class="btn" onclick="alert('Product binnenkort beschikbaar!')">Bekijk product</button>
-</div>
-<div class="card">
-<div class="preview">🏡</div>
-<h3>House Roleplay Map</h3>
-<p>Een mooie omgeving met huizen.</p>
-<p class="price">€5,99</p>
-<button class="btn" onclick="alert('Product binnenkort beschikbaar!')">Bekijk product</button>
-</div>
-</div>
+<section id="home">
+ <h1>Welkom bij NL Map Store</h1>
+ <p class="subtitle">Kies een categorie om onze producten te bekijken.</p>
+ <button class="roblox-choice" onclick="showProducts()">
+  <span class="roblox-icon">🎮</span>
+  ROBLOX
+  <p style="font-size:14px;color:#aab1c5;font-weight:normal">
+   Bekijk alle Roblox producten
+  </p>
+ </button>
 </section>
 
-<section>
-<h2>📦 Bestandsformaten</h2>
-<p>Wij bieden Roblox-mappen aan in RBXL en RBXM formaat.</p>
+<section id="shop" class="hidden">
+ <button class="back" onclick="showHome()">← Terug</button>
+ <h1>ROBLOX PRODUCTEN</h1>
+ <p class="subtitle">Bekijk onze producten en kies wat je wilt kopen.</p>
+ <div class="products" id="productList"></div>
 </section>
+
+<section id="details" class="hidden">
+ <button class="back" onclick="showProducts()">← Terug naar producten</button>
+ <div class="detail" id="detailContent"></div>
+</section>
+
+</main>
 
 <footer>
-<p>© 2026 NL MAP STORE ROLEPLAY</p>
-<p>Alle rechten voorbehouden.</p>
+ © 2026 NL Map Store · Alle rechten voorbehouden
 </footer>
+
+<script>
+const products = [
+ {
+  name:"F6 Menu",
+  price:1.99,
+  icon:"📋",
+  description:"Het F6 Menu voor jouw Roblox roleplay server."
+ },
+ {
+  name:"Boeien F6 Menu",
+  price:1.99,
+  icon:"🔗",
+  description:"Het boeienmenu voor gebruik met het F6 Menu."
+ },
+ {
+  name:"Handboeien los zonder F6",
+  price:1.00,
+  icon:"⛓️",
+  description:"Handboeien als los product, zonder F6 Menu."
+ },
+ {
+  name:"DSI Gebouw",
+  price:4.50,
+  icon:"🏢",
+  description:"Een DSI-gebouw voor jouw Roblox roleplay server."
+ },
+ {
+  name:"DSI Terrein",
+  price:2.50,
+  icon:"🚔",
+  description:"Een DSI-terrein voor jouw Roblox roleplay server."
+ },
+ {
+  name:"Gang Terrein",
+  price:5.50,
+  icon:"🏙️",
+  description:"Een gangterrein voor jouw Roblox roleplay server."
+ }
+];
+
+function showHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("shop").classList.add("hidden");
+ document.getElementById("details").classList.add("hidden");
+}
+
+function showProducts(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("shop").classList.remove("hidden");
+ document.getElementById("details").classList.add("hidden");
+
+ document.getElementById("productList").innerHTML=products.map((p,i)=>`
+ <article class="product">
+  <div class="product-image">${p.icon}</div>
+  <div class="product-content">
+   <h3>${p.name}</h3>
+   <p class="description">${p.description}</p>
+   <div class="price">€${p.price.toFixed(2).replace(".",",")}</div>
+   <button class="primary" onclick="showDetails(${i})">
+    Bekijk product
+   </button>
+  </div>
+ </article>
+ `).join("");
+}
+
+function showDetails(index){
+ const p=products[index];
+ document.getElementById("shop").classList.add("hidden");
+ document.getElementById("details").classList.remove("hidden");
+
+ document.getElementById("detailContent").innerHTML=`
+  <div class="product-image">${p.icon}</div>
+  <h2>${p.name}</h2>
+  <p>${p.description}</p>
+  <div class="price">€${p.price.toFixed(2).replace(".",",")}</div>
+  <button class="primary" onclick="paymentInfo()">
+   Kopen en betalen
+  </button>
+  <p class="notice">
+   Online betalingen en beveiligde downloads moeten nog worden aangesloten.
+  </p>
+ `;
+}
+
+function paymentInfo(){
+ alert("De betaalfunctie moet nog worden aangesloten. Er wordt nog geen betaling uitgevoerd.");
+}
+</script>
+
 </body>
 </html>
-                                                                             
