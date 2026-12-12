@@ -4,203 +4,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NL Map Store</title>
+<title>NL MAP STORE ROLEPLAY</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090b14;color:white;
- font-family:Arial,sans-serif;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080b18;
+  color: white;
 }
-header{
- padding:22px 7%;display:flex;justify-content:space-between;
- align-items:center;background:#0d101c;
- border-bottom:1px solid #252b40;
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(120deg,#101c45,#35145b);
+  border-bottom: 2px solid #477bff;
 }
-.logo{font-size:23px;font-weight:bold;color:#72aaff}
-header span{color:#aaa;font-size:14px}
-main{max-width:1250px;margin:auto;padding:45px 25px}
-h1{text-align:center;font-size:42px}
-.subtitle{text-align:center;color:#aab1c5;margin-bottom:45px}
-.hidden{display:none!important}
-.roblox-choice{
- display:block;margin:60px auto;padding:35px;
- width:min(340px,100%);background:#151b30;
- border:1px solid #34466c;border-radius:18px;
- color:white;font-size:28px;font-weight:bold;
- cursor:pointer;text-align:center;
- transition:.2s;
+h1 { color: #8dbaff; }
+main { max-width: 1100px; margin: auto; padding: 20px; }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
-.roblox-choice:hover,.product:hover{
- transform:translateY(-4px);border-color:#559aff;
+button {
+  background: #2865ed;
+  color: white;
+  border: 0;
+  padding: 12px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
 }
-.roblox-icon{font-size:65px;display:block;margin-bottom:15px}
-.back{
- background:#202a40;color:white;border:0;
- padding:12px 20px;border-radius:9px;cursor:pointer;
- margin-bottom:25px;
+button:hover { background: #6045dd; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
 }
-.products{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:24px;
+.product {
+  background: #141a30;
+  border: 1px solid #344d91;
+  border-radius: 12px;
+  padding: 20px;
 }
-.product{
- background:#151827;border:1px solid #30364d;
- border-radius:15px;overflow:hidden;transition:.2s;
+.product h3 { color: #9dc5ff; }
+.price { font-size: 21px; font-weight: bold; }
+.cart {
+  background: #141a30;
+  border: 1px solid #477bff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 30px;
 }
-.product-image{
- height:170px;background:linear-gradient(135deg,#182c57,#263c70);
- display:flex;align-items:center;justify-content:center;
- font-size:65px;
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #34405e;
+  padding: 10px 0;
 }
-.product-content{padding:20px}
-.product h3{margin:0 0 12px;font-size:21px}
-.description{color:#b6bdd0;line-height:1.5;min-height:45px}
-.price{font-size:23px;color:#75adff;font-weight:bold;margin:18px 0}
-button.primary{
- width:100%;padding:13px;border:0;border-radius:8px;
- background:#347be9;color:white;font-size:16px;
- font-weight:bold;cursor:pointer;
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear forwards;
 }
-button.primary:hover{background:#5094ff}
-.detail{
- max-width:650px;margin:35px auto;
- background:#151827;border:1px solid #30364d;
- padding:25px;border-radius:16px;
+@keyframes fall {
+  to { transform: translateY(110vh); }
 }
-.detail .product-image{border-radius:10px;height:220px}
-.detail p{color:#b6bdd0;line-height:1.7}
-footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252b40}
-.notice{color:#e9c77c;font-size:13px;line-height:1.5;margin-top:15px}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aab5d2;
+}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">NL MAP STORE</div>
- <span>Roblox Maps &amp; Tools</span>
+  <h1>NL MAP STORE ROLEPLAY</h1>
+  <p>Welkom bij onze Roblox Map Store!</p>
 </header>
 
 <main>
+  <div class="toolbar">
+    <h2>Roblox producten</h2>
+    <button onclick="document.getElementById('winkelwagen').scrollIntoView({behavior:'smooth'})">
+      🛒 Winkelwagen (<span id="count">0</span>)
+    </button>
+  </div>
 
-<section id="home">
- <h1>Welkom bij NL Map Store</h1>
- <p class="subtitle">Kies een categorie om onze producten te bekijken.</p>
- <button class="roblox-choice" onclick="showProducts()">
-  <span class="roblox-icon">🎮</span>
-  ROBLOX
-  <p style="font-size:14px;color:#aab1c5;font-weight:normal">
-   Bekijk alle Roblox producten
-  </p>
- </button>
-</section>
+  <section class="products" id="products"></section>
 
-<section id="shop" class="hidden">
- <button class="back" onclick="showHome()">← Terug</button>
- <h1>ROBLOX PRODUCTEN</h1>
- <p class="subtitle">Bekijk onze producten en kies wat je wilt kopen.</p>
- <div class="products" id="productList"></div>
-</section>
-
-<section id="details" class="hidden">
- <button class="back" onclick="showProducts()">← Terug naar producten</button>
- <div class="detail" id="detailContent"></div>
-</section>
-
+  <section class="cart" id="winkelwagen">
+    <h2>🛒 Uw winkelwagen</h2>
+    <div id="cartItems">Uw winkelwagen is leeg.</div>
+    <h3>Totaal: € <span id="total">0.00</span></h3>
+    <button onclick="checkout()">Afrekenen</button>
+    <p id="checkoutMessage"></p>
+  </section>
 </main>
 
 <footer>
- © 2026 NL Map Store · Alle rechten voorbehouden
+  © NL MAP STORE ROLEPLAY
 </footer>
 
 <script>
 const products = [
- {
-  name:"F6 Menu",
-  price:1.99,
-  icon:"📋",
-  description:"Het F6 Menu voor jouw Roblox roleplay server."
- },
- {
-  name:"Boeien F6 Menu",
-  price:1.99,
-  icon:"🔗",
-  description:"Het boeienmenu voor gebruik met het F6 Menu."
- },
- {
-  name:"Handboeien los zonder F6",
-  price:1.00,
-  icon:"⛓️",
-  description:"Handboeien als los product, zonder F6 Menu."
- },
- {
-  name:"DSI Gebouw",
-  price:4.50,
-  icon:"🏢",
-  description:"Een DSI-gebouw voor jouw Roblox roleplay server."
- },
- {
-  name:"DSI Terrein",
-  price:2.50,
-  icon:"🚔",
-  description:"Een DSI-terrein voor jouw Roblox roleplay server."
- },
- {
-  name:"Gang Terrein",
-  price:5.50,
-  icon:"🏙️",
-  description:"Een gangterrein voor jouw Roblox roleplay server."
- }
+  {name:"F6 Menu",price:1.99},
+  {name:"Boeien F6 Menu",price:1.99},
+  {name:"Handboeien los zonder F6",price:1.00},
+  {name:"DSI Gebouw",price:4.50},
+  {name:"DSI Terrein",price:2.50},
+  {name:"Gang Terrein",price:5.50},
+  {name:"Adminpanel",price:5.00}
 ];
 
-function showHome(){
- document.getElementById("home").classList.remove("hidden");
- document.getElementById("shop").classList.add("hidden");
- document.getElementById("details").classList.add("hidden");
+let cart = [];
+
+function renderProducts() {
+  document.getElementById("products").innerHTML = products.map((p,i) => `
+    <article class="product">
+      <h3>${p.name}</h3>
+      <p>Roblox Roleplay product</p>
+      <p class="price">€ ${p.price.toFixed(2)}</p>
+      <button onclick="addToCart(${i})">Toevoegen aan winkelwagen</button>
+    </article>
+  `).join("");
 }
 
-function showProducts(){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("shop").classList.remove("hidden");
- document.getElementById("details").classList.add("hidden");
-
- document.getElementById("productList").innerHTML=products.map((p,i)=>`
- <article class="product">
-  <div class="product-image">${p.icon}</div>
-  <div class="product-content">
-   <h3>${p.name}</h3>
-   <p class="description">${p.description}</p>
-   <div class="price">€${p.price.toFixed(2).replace(".",",")}</div>
-   <button class="primary" onclick="showDetails(${i})">
-    Bekijk product
-   </button>
-  </div>
- </article>
- `).join("");
+function addToCart(index) {
+  cart.push(products[index]);
+  renderCart();
 }
 
-function showDetails(index){
- const p=products[index];
- document.getElementById("shop").classList.add("hidden");
- document.getElementById("details").classList.remove("hidden");
-
- document.getElementById("detailContent").innerHTML=`
-  <div class="product-image">${p.icon}</div>
-  <h2>${p.name}</h2>
-  <p>${p.description}</p>
-  <div class="price">€${p.price.toFixed(2).replace(".",",")}</div>
-  <button class="primary" onclick="paymentInfo()">
-   Kopen en betalen
-  </button>
-  <p class="notice">
-   Online betalingen en beveiligde downloads moeten nog worden aangesloten.
-  </p>
- `;
+function removeItem(index) {
+  cart.splice(index,1);
+  renderCart();
 }
 
-function paymentInfo(){
- alert("De betaalfunctie moet nog worden aangesloten. Er wordt nog geen betaling uitgevoerd.");
+function renderCart() {
+  document.getElementById("count").textContent = cart.length;
+  document.getElementById("cartItems").innerHTML = cart.length
+    ? cart.map((p,i) => `
+      <div class="cart-item">
+        <span>${p.name} - € ${p.price.toFixed(2)}</span>
+        <button onclick="removeItem(${i})">Verwijderen</button>
+      </div>
+    `).join("")
+    : "Uw winkelwagen is leeg.";
+
+  const total = cart.reduce((sum,p) => sum + p.price,0);
+  document.getElementById("total").textContent = total.toFixed(2);
 }
+
+function checkout() {
+  if (!cart.length) {
+    document.getElementById("checkoutMessage").textContent =
+      "Voeg eerst een product toe.";
+    return;
+  }
+  document.getElementById("checkoutMessage").textContent =
+    "De betaalfunctie wordt nog gekoppeld. Er wordt nog geen betaling uitgevoerd.";
+}
+
+// Bewegende sneeuw
+function makeSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 7) + "s";
+  document.body.appendChild(snow);
+  setTimeout(() => snow.remove(),12000);
+}
+setInterval(makeSnow,250);
+
+renderProducts();
+renderCart();
 </script>
-
 </body>
 </html>
